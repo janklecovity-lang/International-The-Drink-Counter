@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app {
+  text-align: center;
+  padding: 40px 20px;
+  max-width: 700px;
+  width: 100%;
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: #ffffff;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+.country-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.country-btn {
+  padding: 10px 24px;
+  font-size: 1rem;
+  border: 2px solid #444;
+  background: #16213e;
+  color: #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.country-btn:hover {
+  border-color: #888;
+  color: #fff;
+}
+
+.country-btn.active {
+  border-color: #e2b96f;
+  color: #e2b96f;
+  background: #1f2d4a;
+}
+
+.info-panel {
+  margin-bottom: 30px;
+}
+
+.holiday-name {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.holiday-date {
+  font-size: 1rem;
+  color: #aaa;
+}
+
+.status {
+  font-size: 1rem;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+
+.time-block span {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #e2b96f;
+  line-height: 1;
+}
+
+.time-block label {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.separator {
+  font-size: 3rem;
+  color: #555;
+  margin-bottom: 20px;
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Holiday Countdown</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>International Holiday Countdown</h1>
+
+    <div class="country-buttons">
+      <button class="country-btn active" data-code="CZ">🇨🇿 Česko</button>
+      <button class="country-btn" data-code="US">🇺🇸 USA</button>
+      <button class="country-btn" data-code="DE">🇩🇪 Německo</button>
+    </div>
+
+    <div class="info-panel">
+      <div id="holiday-name" class="holiday-name">—</div>
+      <div id="holiday-date" class="holiday-date">—</div>
+    </div>
+
+    <div id="status" class="status hidden">Načítám...</div>
+
+    <div id="countdown" class="countdown">
+      <div class="time-block">
+        <span id="days">00</span>
+        <label>Dny</label>
+      </div>
+      <div class="separator">:</div>
+      <div class="time-block">
+        <span id="hours">00</span>
+        <label>Hodiny</label>
+      </div>
+      <div class="separator">:</div>
+      <div class="time-block">
+        <span id="minutes">00</span>
+        <label>Minuty</label>
+      </div>
+      <div class="separator">:</div>
+      <div class="time-block">
+        <span id="seconds">00</span>
+        <label>Sekundy</label>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
