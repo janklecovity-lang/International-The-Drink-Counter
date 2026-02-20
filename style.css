@@ -1,4 +1,4 @@
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -36,6 +36,9 @@ h1 {
 }
 
 .country-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 10px 24px;
   font-size: 1rem;
   border: 2px solid #444;
@@ -67,12 +70,21 @@ h1 {
   margin-bottom: 8px;
 }
 
+.holiday-name .local-name {
+  font-style: italic;
+  color: #e2b96f;
+}
+
 .holiday-date {
   font-size: 1rem;
   color: #aaa;
 }
 
 .status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   font-size: 1rem;
   color: #aaa;
   margin-bottom: 20px;
@@ -82,11 +94,28 @@ h1 {
   display: none;
 }
 
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #333;
+  border-top-color: #e2b96f;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
 .countdown {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
+}
+
+.countdown.loading {
+  opacity: 0.2;
 }
 
 .time-block {

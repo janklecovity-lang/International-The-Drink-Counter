@@ -16,28 +16,38 @@ const secondsEl = document.getElementById("seconds");
 
 function showLoading() {
   statusEl.classList.remove("hidden");
-  countdownEl.style.visibility = "hidden";
+  countdownEl.classList.add("loading");
   holidayNameEl.textContent = "—";
   holidayDateEl.textContent = "—";
 }
 
 function hideLoading() {
   statusEl.classList.add("hidden");
-  countdownEl.style.visibility = "visible";
+  countdownEl.classList.remove("loading");
+}
+
+function formatHolidayName(holiday) {
+  const { name, localName } = holiday;
+  if (localName && localName !== name) {
+    return `${name} <span class="local-name">(${localName})</span>`;
+  }
+  return name;
+}
+
+function formatDate(dateString) {
+  const date = new Date(dateString + "T00:00:00");
+  return date.toLocaleDateString("cs-CZ", {
+    day: "numeric", month: "long", year: "numeric"
+  });
 }
 
 function updateCountdown() {
   if (!currentHoliday) return;
   const { days, hours, minutes, seconds } = calcCountdown(currentHoliday.date);
-  daysEl.textContent = days;
-  hoursEl.textContent = hours;
+  daysEl.textContent    = days;
+  hoursEl.textContent   = hours;
   minutesEl.textContent = minutes;
   secondsEl.textContent = seconds;
-}
-
-function formatDate(dateString) {
-  const date = new Date(dateString + "T00:00:00");
-  return date.toLocaleDateString("cs-CZ", { day: "numeric", month: "long", year: "numeric" });
 }
 
 async function loadCountry(code) {
@@ -48,18 +58,16 @@ async function loadCountry(code) {
     const holiday = await fetchNextHoliday(code);
     currentHoliday = holiday;
 
-    const name = holiday.localName && holiday.localName !== holiday.name
-      ? `${holiday.name} (${holiday.localName})`
-      : holiday.name;
-
-    holidayNameEl.textContent = name;
+    holidayNameEl.innerHTML   = formatHolidayName(holiday);
     holidayDateEl.textContent = formatDate(holiday.date);
 
     hideLoading();
     updateCountdown();
     intervalId = setInterval(updateCountdown, 1000);
   } catch (err) {
-    statusEl.textContent = "Chyba: " + err.message;
+    hideLoading();
+    statusEl.classList.remove("hidden");
+    statusEl.innerHTML = `<span style="color:#e07070"> ${err.message}</span>`;
   }
 }
 
